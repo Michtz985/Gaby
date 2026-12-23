@@ -32,10 +32,11 @@ formClave.addEventListener("submit", e => {
     contenido.focus();
     window.scrollTo(0, 0);
   }, 800);
+   sessionStorage.setItem("abierto", "si");
 });
 
 // Si volvemos desde otra página (#menu), saltamos la portada
-if (window.location.hash === "#menu") {
-  portada.hidden = true;
+if (window.location.hash === "#menu" || sessionStorage.getItem("abierto")) 
+  {  portada.hidden = true;
   contenido.hidden = false;
 }

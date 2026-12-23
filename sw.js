@@ -70,20 +70,27 @@ self.addEventListener('activate', e => {
   self.clients.claim();
 });
 
-// Primero internet (para ver tus cambios); sin conexión, lo guardado
+// Primero lo guardado (rápido); se actualiza en segundo plano
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+
+  const red = fetch(e.request).then(async res => {
+    if (res.status === 200) {
+      const copia = res.clone();
+      const cache = await caches.open(CACHE);
+      await cache.put(e.request, copia);
+    }
+    return res;
+  });
+  e.waitUntil(red.catch(() => {}));
+
   e.respondWith(
-    fetch(e.request)
-      .then(res => {
-        if (res.status === 200) {
-          const copia = res.clone();
-          e.waitUntil(caches.open(CACHE).then(c => c.put(e.request, copia)));
-        }
-        return res;
-      })
-      .catch(async () =>
-        (await caches.match(e.request, { ignoreSearch: true })) || Response.error()
-      )
+    caches.match(e.request, { ignoreSearch: true }).then(guardado => {
+      if (!guardado) return red;
+      // Netlify puede redirigir las páginas .html; esto evita que fallen
+      return guardado.redirected
+        ? new Response(guardado.body, { status: guardado.status, headers: guardado.headers })
+        : guardado;
+    })
   );
 });
