@@ -1,0 +1,52 @@
+main { text-align: center; }
+#frasco {
+  display: block;
+  margin: 1.5rem auto;
+  width: min(65vw, 230px);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  animation: mecer 3s ease-in-out infinite alternate;
+}
+.tapa {
+  display: block;
+  width: 70%;
+  height: 28px;
+  margin: 0 auto;
+  border-radius: 8px;
+  background: linear-gradient(#ffe2a8, #c99a4b);
+}
+#vidrio {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-content: flex-start;
+  justify-content: center;
+  height: 270px;
+  padding: 14px;
+  border: 3px solid rgba(255, 255, 255, .6);
+  border-radius: 30px 30px 55px 55px;
+  background: linear-gradient(100deg, rgba(255,255,255,.25), rgba(255,255,255,.05) 40%, rgba(255,255,255,.18));
+  transition: box-shadow .6s;
+}
+#vidrio span { font-size: 3.2rem; line-height: 1.2; animation: flotar 1.6s ease-in-out infinite alternate; }
+#frasco.sacudir { animation: sacudir .6s; }
+#frasco.vacio #vidrio { box-shadow: 0 0 50px #ff6f9c, inset 0 0 40px #ff6f9c; }
+#papel {
+  min-height: 6rem;
+  padding: 1.5rem 1rem;
+  margin-bottom: 1rem;
+  background: #fff5f7;
+  color: #4a1230;
+  border: 2px dashed #e8395f;
+  border-radius: 10px;
+  font: 600 1.8rem/1.3 'Caveat', cursive;
+}
+#papel.sale { animation: desdoblar .8s cubic-bezier(.2, 1.4, .4, 1); }
+#repetir { width: 100%; font-family: inherit; cursor: pointer; }
+@keyframes mecer { from { rotate: -2deg; } to { rotate: 2deg; } }
+@keyframes flotar { to { transform: translateY(-7px) rotate(10deg); } }
+@keyframes sacudir { 20%, 60% { rotate: -10deg; } 40%, 80% { rotate: 10deg; } }
+@keyframes desdoblar { from { opacity: 0; transform: translateY(-160px) scale(.1) rotate(-25deg); } }
+@media (prefers-reduced-motion: reduce) {
+  #frasco, #frasco.sacudir, #vidrio span, #papel.sale { animation: none; }
+}

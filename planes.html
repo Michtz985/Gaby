@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planes a futuro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="planes.css">
+  
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2a0619">
+<link rel="apple-touch-icon" href="icono-192.png">
+<script src="pwa.js" defer></script>
+
+</head>
+<body class="noche">
+  <div id="fondo" aria-hidden="true"></div>
+  <span class="fugaz" aria-hidden="true"></span>
+
+  <main class="cielo">
+    <h1>Cielo de deseos</h1>
+    <p>Toca cada estrella para encender un sueño.</p>
+    <div id="mapa">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path pathLength="100" d="M50 30 L75 15 L92 40 L50 88 L8 40 L25 15 Z"/>
+      </svg>
+    </div>
+    <p id="deseo" role="status"></p>
+    <a class="opcion volver" href="index.html#menu">Atrás</a>
+  </main>
+  <script src="planes.js"></script>
+</body>
+</html>

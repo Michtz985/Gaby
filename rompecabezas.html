@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rompecabezas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="rompecabezas.css">
+
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2a0619">
+<link rel="apple-touch-icon" href="icono-192.png">
+<script src="pwa.js" defer></script>
+
+</head>
+<body>
+  <main class="juego">
+    <h1>Arma nuestra foto</h1>
+    <p>Tu puedes amor.</p>
+    <div id="tablero"></div>
+    <div id="mensaje" role="status" hidden>
+      <div class="tarjeta">
+        <div class="latido" aria-hidden="true">❤️</div>
+        <p class="teamo">¡Te amoooo!</p>
+        <p>Lo lograste, mi amor.</p>
+        <button type="button" id="cerrar">Ver nuestra foto</button>
+      </div>
+    </div>
+    <button type="button" id="otra">Mezcla otra vez amor</button>
+    <p><a class="opcion volver" href="index.html#menu">Atrás</a></p>
+  </main>
+
+  <script src="rompecabezas.js"></script>
+</body>
+</html>

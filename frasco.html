@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Razones por las que te amo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="frasco.css">
+
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2a0619">
+<link rel="apple-touch-icon" href="icono-192.png">
+<script src="pwa.js" defer></script>
+
+</head>
+<body>
+  <main>
+    <h1>Razones por las que te amo</h1>
+    <p id="guia">Toca el frasco para sacar una razón.</p>
+    <button type="button" id="frasco" aria-label="Sacar una razón"><span class="tapa"></span><span id="vidrio"></span></button>
+    <p id="papel" role="status" hidden></p>
+    <button type="button" id="repetir" class="opcion" hidden>Llenar tu frasquito </button>
+    <a class="opcion volver" href="index.html#menu">Atrás</a>
+  </main>
+  <script src="frasco.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi carta para ti</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="carta.css">
+
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2a0619">
+<link rel="apple-touch-icon" href="icono-192.png">
+<script src="pwa.js" defer></script>
+
+</head>
+<body>
+  <main>
+    <h1>Mi carta para ti</h1>
+    <!-- Sobre: al tocarlo se abre la carta -->
+    <button id="sobre" type="button"><span class="sello">♥</span><span>Toca para abrir tu carta</span></button>
+
+    <!-- Escribe aquí tus sentimientos: cada <p> aparece solo, uno tras otro -->
+    <section class="carta" id="hoja" hidden>
+      <p>Mi amorcito:</p>
+      <p>A veces no encuentro el momento para decirte todo lo que siento.</p>
+      <p>Me haces feliz de una manera tranquila y bonita. Contigo puedo ser yo y eso vale muchísimo para mí.</p>
+      <p>Gracias por tu paciencia, por tus abrazos y por quedarte también en los días difíciles.</p>
+      <p>Quiero seguir eligiéndote, cuidarte y construir muchos recuerdos a tu lado.</p>
+      <p>Eres la princesa más hermosa y que nadie te diga lo contrario, amor.</p>
+      <p>No sabes, no tienes ni idea ni la noción del amor que te tengo. Eres tan importante para mí. Amor eres lo que siempre le pedí a Diosito.</p>
+      <p>Que sepas que no te pienso fallar es decir, no te voy a traicionar, ni a mentir ni a aburrir ni nada de eso, amor.</p>
+      <p>I wanna be yours.</p>
+      <p class="firma">Te amo. Siempre tuyo, amor.</p>
+    </section>
+    <!-- Regresa al menú sin mostrar otra vez el corazón -->
+    <a class="opcion volver" href="index.html#menu">Atrás</a>
+  </main>
+  <script src="carta.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+body.noche {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background: linear-gradient(#0b1033, #2b1a55 60%, #6b2f6e);
+  color: #fff;
+}
+.cielo { position: relative; text-align: center; padding: 16px; }
+.cielo h1 { color: #ffe9a8; font-family: 'Caveat', cursive; font-size: 3rem; }
+#fondo { position: fixed; inset: 0; pointer-events: none; }
+#fondo span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: white;
+  animation: titilar 2s ease-in-out infinite alternate;
+}
+.fugaz {
+  position: fixed;
+  top: 10%;
+  left: 100%;
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, white, transparent);
+  transform: rotate(-30deg);
+  animation: fugaz 6s ease-in infinite;
+  pointer-events: none;
+}
+#mapa { position: relative; width: min(88vw, 400px); aspect-ratio: 1; margin: 20px auto; }
+#mapa svg { position: absolute; inset: 0; overflow: visible; }
+#mapa path {
+  fill: transparent;
+  stroke: #ff8fc0;
+  stroke-width: 1;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  filter: drop-shadow(0 0 3px #ff4f9a);
+  transition: stroke-dashoffset 3s, fill 1s 3s;
+}
+#mapa.completo path { stroke-dashoffset: 0; fill: rgba(255, 79, 154, .25); }
+#mapa.completo { animation: latir 1.2s 3s infinite; }
+.estrella {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: none;
+  border: 0;
+  padding: 6px;
+  font-size: 2.4rem;
+  color: #8f8fc4;
+  cursor: pointer;
+  animation: flotar 2.5s ease-in-out infinite alternate;
+}
+.estrella.encendida { color: #ffe066; text-shadow: 0 0 10px #ffd000, 0 0 25px #ffd000; }
+#deseo { min-height: 5.5rem; font: 600 1.9rem 'Caveat', cursive; }
+#deseo.nuevo { animation: surgir .7s cubic-bezier(.2, 1.6, .4, 1); }
+.chispa {
+  position: absolute;
+  pointer-events: none;
+  color: #ffe066;
+  animation: estallar .9s ease-out forwards;
+}
+@keyframes titilar { from { opacity: .15; } }
+@keyframes fugaz { 0% { translate: 0 0; } 25%, 100% { translate: -150vw 85vw; } }
+@keyframes flotar { to { translate: 0 -8px; } }
+@keyframes surgir { from { opacity: 0; transform: translateY(20px) scale(.6); } }
+@keyframes estallar { to { translate: var(--x) var(--y); opacity: 0; scale: .3; } }
+@keyframes latir { 20% { scale: 1.06; } }
+@media (prefers-reduced-motion: reduce) {
+  #fondo span, .fugaz, .estrella, #mapa.completo { animation: none; }
+}

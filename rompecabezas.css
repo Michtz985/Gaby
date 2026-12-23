@@ -1,0 +1,89 @@
+.juego { text-align: center; padding: 16px; }
+#tablero {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  width: min(92vw, 390px);
+  margin: 16px auto;
+  transition: gap .6s;
+}
+#tablero.listo { gap: 0; }
+.pieza {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+.pieza img {
+  position: absolute;
+  width: 300%;
+  height: 300%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+}
+.pieza.elegida { outline: 4px solid #e0457b; outline-offset: -4px; }
+#otra { font: inherit; padding: 8px 18px; cursor: pointer; }
+
+#mensaje {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: rgba(60, 10, 30, .75);
+  animation: aparecer .6s .8s both;
+}
+#mensaje[hidden] { display: none; }
+.tarjeta {
+  position: relative;
+  z-index: 1;
+  width: min(85vw, 340px);
+  padding: 28px 20px;
+  background: rgb(3, 205, 255);
+  color: #dc0d0d;
+  border-radius: 20px;
+  animation: rebote .8s 1s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+.teamo { font: 600 3.5rem 'Caveat', cursive; color: #e0457b; margin: 8px 0; }
+.latido { font-size: 4rem; animation: latir 1s infinite; }
+#cerrar { font: inherit; padding: 8px 18px; cursor: pointer; }
+.corazon {
+  position: absolute;
+  top: -50px;
+  animation: caer linear infinite both;
+}
+@keyframes aparecer { from { opacity: 0; } }
+@keyframes rebote { from { opacity: 0; transform: scale(.3) rotate(-8deg); } }
+@keyframes latir { 15%, 45% { transform: scale(1.25); } 30% { transform: scale(1); } }
+@keyframes caer { to { transform: translateY(110vh) rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta, .latido { animation: none; }
+  .corazon { display: none; }
+}
+
+/* ===== Botones ===== */
+#otra, #cerrar {
+  font: 600 1.1rem "Fraunces", Georgia, serif;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6f9c, #c9184a);
+  border: 2px solid #f3cf8f;
+  border-radius: 99px;
+  padding: 12px 28px;
+  margin-top: 12px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(201, 24, 74, .5);
+  transition: transform .2s, box-shadow .2s;
+}
+#otra:hover, #cerrar:hover,
+#otra:focus-visible, #cerrar:focus-visible {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 10px 26px rgba(201, 24, 74, .7);
+}
+#otra:active, #cerrar:active { transform: scale(.95); }
+
+/* Evita que el estilo del corazón de la portada afecte a los que caen */
+#mensaje .corazon { width: auto; filter: none; }

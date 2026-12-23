@@ -1,0 +1,45 @@
+.firma { font-family: "Caveat", cursive; font-size: 1.8rem; text-align: right; }
+
+/* ===== Sobre animado ===== */
+#sobre {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+  width: 100%; aspect-ratio: 3 / 2; margin-top: 2rem;
+  border: none; border-radius: 6px; cursor: pointer;
+  background: linear-gradient(160deg, transparent 49%, var(--rosa) 50%), linear-gradient(200deg, var(--papel) 49%, var(--rosa) 50%);
+  color: var(--tinta); font: inherit;
+  animation: flotar 2.5s ease-in-out infinite;
+}
+.sello { font-size: 4rem; color: var(--corazon); line-height: 1; }
+@keyframes flotar { 50% { transform: translateY(-10px); } }
+#hoja { animation: subir 1s ease; }
+@keyframes subir { from { opacity: 0; transform: translateY(3rem); } }
+
+@media (prefers-reduced-motion: reduce) { #sobre, #hoja { animation: none; } }
+
+/* ===== Imagen de fondo para todo el sitio ===== */
+body {
+  background:
+    linear-gradient(rgba(59, 10, 36, 0.211), rgba(59, 10, 36, 0.222)), /* capa oscura */
+    url("img/portda.jpg") center / cover no-repeat fixed,
+    var(--fondo); /* color de respaldo si la imagen no carga */
+}
+
+.palabra { display: inline-block; }
+.letra {
+  display: inline-block;
+  opacity: 0;
+  animation: tinta .5s ease-out forwards;
+}
+.completa .letra { animation: none; opacity: 1; }
+
+#sobre.abriendo { animation: abrir .5s ease-in forwards; }
+#hoja:not([hidden]) { animation: desplegar .9s cubic-bezier(.2, 1.3, .4, 1); }
+
+@keyframes tinta {
+  from { opacity: 0; transform: translateY(6px) scale(1.4); color: #e0457b; }
+  to { opacity: 1; }
+}
+@keyframes abrir { to { opacity: 0; transform: scale(1.2) rotate(-4deg); } }
+@keyframes desplegar {
+  from { opacity: 0; transform: perspective(800px) rotateX(-70deg) translateY(-30px); }
+}

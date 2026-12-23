@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Para mi amorcito</title>
+  <!-- Tipografías de Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <!-- Nuestros estilos -->
+  <link rel="stylesheet" href="estilos.css">
+
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2a0619">
+<link rel="apple-touch-icon" href="icono-192.png">
+<script src="pwa.js" defer></script>
+
+</head>
+<body>
+
+  <!-- PANTALLA 1: el corazón. Toda la pantalla es un botón -->
+  <div id="portada">
+  <span class="corazon">
+    <svg viewBox="0 0 100 90" aria-hidden="true">
+      <path d="M50 88C20 66 2 49 2 28C2 13 13 2 27 2C37 2 46 8 50 17C54 8 63 2 73 2C87 2 98 13 98 28C98 49 80 66 50 88Z"/>
+    </svg>
+    <span class="texto-corazon">Para mi<br>amorcito</span>
+  </span>
+
+  <form id="formClave">
+    <input id="clave" type="password" placeholder="Escribe la contraseña"
+           aria-label="Contraseña" autocomplete="off" autocapitalize="none" required>
+    <button type="submit">Entrar</button>
+  </form>
+  <p id="error" class="pista" aria-live="polite"></p>
+</div>
+
+  <!-- PANTALLA 2: el contenido (oculto hasta hacer clic) -->
+  <main id="contenido" hidden tabindex="-1">
+    <h1>Hola, mi amor</h1>
+    <!-- Menú: 6 opciones en vertical -->
+    <nav class="menu">
+      <a class="opcion" href="carta.html">Mi carta para ti</a>
+      <a class="opcion" href="razones.html">Cosas que amo de ti</a>
+      <a class="opcion" href="historia.html">Nuestra historia</a>
+      <a class="opcion" href="fotos.html">Nuestras fotos</a>
+      <a class="opcion" href="rompecabezas.html">Rompecabezas</a>
+      <a class="opcion" href="planes.html">Planes a futuro</a>
+      <a class="opcion" href="frasco.html">Un frasco?</a>
+    </nav>
+  </main>
+
+  <!-- Nuestro JavaScript, al final para que el HTML ya exista -->
+  <script src="script.js"></script>
+</body>
+</html>

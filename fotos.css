@@ -1,0 +1,48 @@
+/* ===== Nuestras fotos ===== */
+.guia { text-align: center; }
+
+/* Carrusel: se desliza con el dedo y se detiene en cada foto */
+.album {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 2rem 10%;
+}
+
+.polaroid {
+  flex: 0 0 85%;
+  scroll-snap-align: center;
+  display: grid;              /* frente y reverso quedan encimados */
+  border: none;
+  background: none;
+  font-family: "Caveat", cursive;
+  font-size: 1.8rem;
+  color: var(--tinta);
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+  animation: mecer 4s ease-in-out infinite;
+}
+.polaroid:nth-child(even) { animation-delay: -2s; }
+.polaroid.volteada { transform: rotateY(180deg); }
+
+.frente, .reverso {
+  grid-area: 1 / 1;
+  background: var(--papel);
+  padding: 0.75rem;
+  border-radius: 4px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.frente img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; margin-bottom: 0.5rem; background: var(--rosa); }
+.reverso { display: flex; align-items: center; justify-content: center; transform: rotateY(180deg); }
+
+/* Balanceo, como foto colgada */
+@keyframes mecer { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid { animation: none; transition: none; }
+}
+
